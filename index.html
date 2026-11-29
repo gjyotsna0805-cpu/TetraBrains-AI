@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TetraBrains AI | Compare & Save</title>
+
+  <meta name="description" content="TetraBrains AI helps you compare product prices, ratings, and deals.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+
+  <!-- =====================================
+       NAVIGATION
+  ====================================== -->
+
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex justify-between h-16 items-center">
+
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2">
+
+          <div class="ai-gradient p-2 rounded-lg">
+            <i class="fas fa-bolt text-white"></i>
+          </div>
+
+          <span class="text-xl font-bold tracking-tight">
+            TETRA-BRAINS<span class="text-indigo-600">AI</span>
+          </span>
+
+        </a>
+
+        <!-- Navigation Links -->
+        <div class="hidden md:flex space-x-8 font-medium text-slate-600">
+
+          <a href="#products" class="hover:text-indigo-600">
+            Products
+          </a>
+
+          <a href="#comparison" class="hover:text-indigo-600">
+            Compare
+          </a>
+
+          <a href="#how-it-works" class="hover:text-indigo-600">
+            How It Works
+          </a>
+
+        </div>
+
+        <!-- Get Started -->
+        <a href="#products"
+          class="bg-slate-900 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-slate-800 transition">
+          Get Started
+        </a>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <!-- =====================================
+       HERO SECTION
+  ====================================== -->
+
+  <header id="home" class="pt-16 pb-12 px-4 text-center">
+
+    <div class="max-w-5xl mx-auto">
+
+      <!-- Hero Badge -->
+      <div
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-100 text-indigo-700 text-sm font-semibold mb-6">
+
+        <i class="fas fa-sparkles"></i>
+
+        Smart Shopping Starts Here
+
+      </div>
+
+      <!-- Main Heading -->
+      <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-4 tracking-tight">
+
+        Compare Prices.
+
+        <span class="text-indigo-600">
+          Shop Smart.
+        </span>
+
+      </h1>
+
+      <!-- Description -->
+      <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-8">
+
+        Compare products, explore store prices,
+        and discover better shopping options
+        with TetraBrains AI.
+
+      </p>
+
+      <!-- Search Bar -->
+      <div class="max-w-3xl mx-auto relative">
+
+        <div class="flex items-center bg-white shadow-2xl shadow-indigo-100 rounded-2xl p-2 border border-slate-100">
+
+          <i class="fas fa-search text-slate-400 ml-4"></i>
+
+          <input id="product-search" type="text" placeholder="Search product (e.g. iPhone 15)..."
+            class="w-full p-4 outline-none text-lg" autocomplete="off">
+
+          <button id="analyze-button" type="button"
+            class="ai-gradient text-white px-8 py-4 rounded-xl font-bold hover:opacity-90 transition shadow-lg">
+
+            <i class="fas fa-wand-magic-sparkles mr-2"></i>
+
+            Analyze
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Search Hint -->
+      <p class="text-sm text-slate-400 mt-5">
+
+        Search • Compare • Save
+
+      </p>
+
+    </div>
+
+  </header>
+
+
+  <!-- =====================================
+       MAIN CONTENT
+  ====================================== -->
+
+  <main class="max-w-7xl mx-auto px-4 py-8">
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+      <!-- SIDEBAR FILTERS -->
+      <aside class="lg:col-span-3 space-y-6 hidden lg:block">
+
+        <!-- Store Filters -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+
+          <h3 class="font-bold mb-4">
+            Filters
+          </h3>
+
+          <div class="space-y-3">
+
+            <label class="flex items-center gap-2 text-slate-600">
+              <input type="checkbox" class="rounded text-indigo-600">
+              Amazon
+            </label>
+
+            <label class="flex items-center gap-2 text-slate-600">
+              <input type="checkbox" class="rounded text-indigo-600">
+              Flipkart
+            </label>
+
+            <label class="flex items-center gap-2 text-slate-600">
+              <input type="checkbox" class="rounded text-indigo-600">
+              Reliance Digital
+            </label>
+
+          </div>
+
+        </div>
+
+        <hr>
+
+        <!-- Price Range -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+
+          <h3 class="font-bold mb-4">
+            Price Range
+          </h3>
+
+          <input type="range" class="w-full accent-indigo-600">
+
+          <div class="flex justify-between text-sm text-slate-500 mt-2">
+
+            <span>₹10k</span>
+
+            <span>₹200k+</span>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+
+      <!-- RESULTS SECTION -->
+      <div class="lg:col-span-9 space-y-8">
+
+
+        <!-- AI SMART SUMMARY -->
+        <section class="ai-gradient rounded-3xl p-[1px] shadow-xl">
+
+          <div class="bg-white rounded-[23px] p-6">
+
+            <div class="flex items-center gap-2 mb-4">
+
+              <i class="fas fa-wand-magic-sparkles text-indigo-600"></i>
+
+              <h2 class="font-bold text-slate-800 tracking-wide uppercase text-sm">
+                AI Smart Summary
+              </h2>
+
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+              <!-- Summary -->
+              <div>
+
+                <p class="text-slate-700 leading-relaxed">
+
+                  <span class="font-bold text-green-600">
+                    Best Value:
+                  </span>
+
+                  Compare the available prices to find
+                  the best value for your product.
+
+                </p>
+
+                <!-- Tags -->
+                <div class="mt-4 flex flex-wrap gap-2">
+
+                  <span class="text-xs bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full border border-indigo-100">
+                    #SmartShopping
+                  </span>
+
+                  <span class="text-xs bg-green-50 text-green-600 px-3 py-1 rounded-full border border-green-100">
+                    #PriceComparison
+                  </span>
+
+                </div>
+
+              </div>
+
+              <!-- Verdict -->
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+
+                <h4 class="text-sm font-bold mb-2">
+                  Shopping Verdict:
+                </h4>
+
+                <ul class="text-sm space-y-2 text-slate-600">
+
+                  <li>
+                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                    Compare prices before purchasing.
+                  </li>
+
+                  <li>
+                    <i class="fas fa-info-circle text-indigo-500 mr-2"></i>
+                    Check delivery and ratings too.
+                  </li>
+
+                </ul>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- PRICE COMPARISON TABLE -->
+        <section id="comparison" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+
+          <div class="p-6 border-b border-slate-100">
+
+            <div class="flex items-center gap-2 mb-2">
+
+              <i class="fas fa-scale-balanced text-indigo-600"></i>
+
+              <span class="text-sm font-bold text-indigo-600 uppercase tracking-wider">
+                Price Analysis
+              </span>
+
+            </div>
+
+            <h2 class="text-2xl font-extrabold text-slate-900">
+              Product Price Comparison
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-2">
+              Compare prices, delivery and ratings across stores.
+            </p>
+
+          </div>
+
+          <div class="overflow-x-auto">
+
+            <table class="w-full text-left border-collapse">
+
+              <!-- Table Header -->
+              <thead class="bg-slate-50 border-b border-slate-200">
+
+                <tr>
+
+                  <th class="p-4 font-semibold text-slate-600">
+                    Store
+                  </th>
+
+                  <th class="p-4 font-semibold text-slate-600">
+                    Price
+                  </th>
+
+                  <th class="p-4 font-semibold text-slate-600">
+                    Delivery
+                  </th>
+
+                  <th class="p-4 font-semibold text-slate-600">
+                    Rating
+                  </th>
+
+                  <th class="p-4 font-semibold text-slate-600">
+                    Action
+                  </th>
+
+                </tr>
+
+              </thead>
+
+              <!-- Dynamic Results -->
+              <tbody id="comparison-results" class="divide-y divide-slate-100">
+
+                <!-- Your JavaScript will insert comparison results here -->
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+
+        <!-- PRODUCT AND SENTIMENT CARDS -->
+        <div class="grid md:grid-cols-2 gap-6">
+
+
+          <!-- PRODUCT CARD -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 flex gap-6">
+
+            <img src="https://m.media-amazon.com/images/I/71d7rfSl0wL._AC_UF1000,1000_QL80_.jpg"
+              class="w-24 h-32 object-contain" alt="Example product">
+
+            <div class="flex-1">
+
+              <h3 id="product-title" class="font-bold text-lg">
+                Select a product
+              </h3>
+
+              <p class="text-sm text-slate-500 mt-1">
+
+                Product details will appear
+                when you select a product.
+
+              </p>
+
+              <button type="button" class="mt-4 text-indigo-600 text-sm font-bold flex items-center gap-2">
+
+                <i class="far fa-bell"></i>
+
+                Set Price Alert
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- AI SENTIMENT ANALYSIS -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200">
+
+            <h3 class="font-bold mb-4">
+              AI Sentiment Analysis
+            </h3>
+
+            <!-- Positive Reviews -->
+            <div class="space-y-4">
+
+              <div>
+
+                <div class="flex justify-between text-xs mb-1">
+
+                  <span>
+                    Positive Reviews
+                  </span>
+
+                  <span>
+                    88%
+                  </span>
+
+                </div>
+
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+
+                  <div class="bg-green-500 h-full" style="width: 88%"></div>
+
+                </div>
+
+              </div>
+
+              <!-- Review Highlights -->
+              <div class="grid grid-cols-2 gap-4 text-xs">
+
+                <div class="text-green-600 font-medium">
+                  <i class="fas fa-thumbs-up mr-1"></i>
+                  Great Performance
+                </div>
+
+                <div class="text-red-600 font-medium">
+                  <i class="fas fa-thumbs-down mr-1"></i>
+                  Check User Reviews
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================
+         HOW TETRABRAINS AI WORKS
+    ====================================== -->
+
+    <section id="how-it-works" class="how-it-works-section mt-20">
+
+      <div class="how-container">
+
+        <!-- Section Heading -->
+        <div class="how-heading">
+
+          <span class="how-badge">
+            SIMPLE & SMART
+          </span>
+
+          <h2>
+            How TetraBrains AI
+            <span>Works</span>
+          </h2>
+
+          <p>
+            Compare products in three simple steps
+            and make smarter shopping decisions.
+          </p>
+
+        </div>
+
+
+        <!-- Steps -->
+        <div class="how-cards">
+
+
+          <!-- Step 1 -->
+          <div class="how-card">
+
+            <div class="how-icon search-icon">
+              <i class="fas fa-search"></i>
+            </div>
+
+            <span class="how-number">
+              STEP 01
+            </span>
+
+            <h3>
+              Search Your Product
+            </h3>
+
+            <p>
+              Search for a product by its name
+              and explore the available options.
+            </p>
+
+          </div>
+
+
+          <!-- Step 2 -->
+          <div class="how-card">
+
+            <div class="how-icon compare-icon">
+              <i class="fas fa-scale-balanced"></i>
+            </div>
+
+            <span class="how-number">
+              STEP 02
+            </span>
+
+            <h3>
+              Compare Prices
+            </h3>
+
+            <p>
+              View prices, ratings and delivery
+              information from different stores.
+            </p>
+
+          </div>
+
+
+          <!-- Step 3 -->
+          <div class="how-card">
+
+            <div class="how-icon choose-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+
+            <span class="how-number">
+              STEP 03
+            </span>
+
+            <h3>
+              Choose the Best Deal
+            </h3>
+
+            <p>
+              Compare the available offers and
+              choose the option that suits you.
+            </p>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+  </main>
+
+
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
+
+  <footer class="mt-20 border-t border-slate-200 py-12 bg-white">
+
+    <div class="max-w-7xl mx-auto px-4">
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+        <!-- Brand -->
+        <div class="text-center md:text-left">
+
+          <h3 class="text-xl font-extrabold">
+
+            TETRA-BRAINS
+            <span class="text-indigo-600">AI</span>
+
+          </h3>
+
+          <p class="text-slate-500 text-sm mt-2">
+
+            Smarter comparisons. Better decisions.
+
+          </p>
+
+        </div>
+
+
+        <!-- Footer Links -->
+        <div class="flex flex-wrap justify-center gap-6 text-sm">
+
+          <a href="#home" class="text-slate-500 hover:text-indigo-600">
+            Home
+          </a>
+
+          <a href="#products" class="text-slate-500 hover:text-indigo-600">
+            Products
+          </a>
+
+          <a href="#comparison" class="text-slate-500 hover:text-indigo-600">
+            Compare
+          </a>
+
+          <a href="#how-it-works" class="text-slate-500 hover:text-indigo-600">
+            How It Works
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- Copyright -->
+      <div class="text-center mt-8 pt-6 border-t border-slate-100">
+
+        <p class="text-slate-500 text-sm">
+
+          © 2026 TetraBrains AI. Built for smarter shopping.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =====================================
+       JAVASCRIPT FILES
+  ====================================== -->
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>

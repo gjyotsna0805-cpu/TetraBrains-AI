@@ -1,0 +1,969 @@
+/* =========================================
+   TETRABRAINS AI - PREMIUM HERO SECTION
+========================================= */
+
+/* Hero Background */
+header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 15% 20%,
+      rgba(129, 140, 248, 0.16),
+      transparent 35%),
+    radial-gradient(circle at 85% 75%,
+      rgba(168, 85, 247, 0.14),
+      transparent 35%),
+    linear-gradient(135deg,
+      #f8faff 0%,
+      #f5f3ff 50%,
+      #faf5ff 100%);
+}
+
+/* Decorative Glow */
+header::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+
+  top: -150px;
+  right: -100px;
+
+  background: rgba(139, 92, 246, 0.12);
+  filter: blur(90px);
+  border-radius: 50%;
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+
+  bottom: -150px;
+  left: -100px;
+
+  background: rgba(99, 102, 241, 0.12);
+  filter: blur(90px);
+  border-radius: 50%;
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Hero Heading */
+header h1 {
+  color: #0f172a;
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.15;
+
+  animation: heroFadeUp 0.7s ease both;
+}
+
+/* Hero Description */
+header p {
+  color: #64748b;
+  line-height: 1.8;
+
+  animation: heroFadeUp 0.9s ease both;
+}
+
+/* Search Container */
+header .shadow-2xl {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(199, 210, 254, 0.65);
+
+  border-radius: 20px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 15px 45px rgba(99, 102, 241, 0.10),
+    0 2px 8px rgba(15, 23, 42, 0.03);
+
+  animation: heroFadeUp 1s ease both;
+}
+
+/* Search Input */
+header input {
+  color: #0f172a;
+  font-weight: 500;
+}
+
+header input::placeholder {
+  color: #94a3b8;
+}
+
+/* Search Button */
+header button {
+  background: linear-gradient(135deg,
+      #4f46e5,
+      #7c3aed,
+      #a855f7);
+
+  border-radius: 14px;
+  font-weight: 600;
+
+  box-shadow:
+    0 6px 18px rgba(99, 102, 241, 0.25);
+}
+
+header button:hover {
+  box-shadow:
+    0 10px 28px rgba(99, 102, 241, 0.35);
+}
+
+/* Hero Animation */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Hero */
+@media screen and (max-width: 640px) {
+  header {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  header h1 {
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+
+  header .shadow-2xl {
+    border-radius: 16px;
+  }
+
+  header button {
+    border-radius: 12px;
+  }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+  header h1,
+  header p,
+  header .shadow-2xl {
+    animation: none;
+  }
+}
+/* =========================================
+   TETRABRAINS AI - COMPARISON RESULTS UI
+========================================= */
+
+/* Comparison Section */
+#comparison-section,
+.comparison-section {
+  background: #ffffff;
+  border: 1px solid #e8eaf6;
+  border-radius: 24px;
+  padding: 24px;
+
+  box-shadow:
+    0 8px 30px rgba(15, 23, 42, 0.04);
+
+  transition: box-shadow 0.3s ease;
+}
+
+/* Comparison Heading */
+#comparison-section h2,
+.comparison-section h2 {
+  color: #0f172a;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Comparison Table Container */
+#comparison-section .overflow-x-auto,
+.comparison-section .overflow-x-auto {
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Table Header */
+#comparison-section thead,
+.comparison-section thead {
+  background: linear-gradient(135deg,
+      #eef2ff,
+      #faf5ff);
+}
+
+#comparison-section th,
+.comparison-section th {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Table Cells */
+#comparison-section td,
+#comparison-section th,
+.comparison-section td,
+.comparison-section th {
+  padding: 16px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+/* Table Hover */
+#comparison-section tbody tr:hover,
+.comparison-section tbody tr:hover {
+  background: #f8faff;
+}
+
+/* Price Text */
+#comparison-section td,
+.comparison-section td {
+  color: #334155;
+  font-weight: 500;
+}
+
+/* Green Savings Highlight */
+#comparison-section .text-green-600,
+.comparison-section .text-green-600 {
+  color: #059669;
+  font-weight: 700;
+}
+
+/* Purple Highlight */
+#comparison-section .text-purple-600,
+.comparison-section .text-purple-600 {
+  color: #7c3aed;
+  font-weight: 700;
+}
+
+/* Comparison Buttons */
+#comparison-section button,
+.comparison-section button {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+/* Store Links */
+#comparison-section a,
+.comparison-section a {
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+#comparison-section a:hover,
+.comparison-section a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile Comparison */
+@media screen and (max-width: 640px) {
+
+  #comparison-section,
+  .comparison-section {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  #comparison-section td,
+  #comparison-section th,
+  .comparison-section td,
+  .comparison-section th {
+    padding: 12px;
+    font-size: 12px;
+  }
+}
+/* =========================================
+   TETRABRAINS AI - SMART SUMMARY UI
+========================================= */
+
+/* AI Summary Card */
+#ai-summary,
+.ai-summary {
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(135deg,
+      #ffffff 0%,
+      #f5f3ff 55%,
+      #eef2ff 100%);
+
+  border: 1px solid #ddd6fe;
+  border-radius: 24px;
+
+  box-shadow:
+    0 10px 35px rgba(99, 102, 241, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Hover Effect */
+#ai-summary:hover,
+.ai-summary:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 18px 45px rgba(99, 102, 241, 0.14);
+}
+
+/* Decorative Glow */
+#ai-summary::before,
+.ai-summary::before {
+  content: "";
+
+  position: absolute;
+  width: 220px;
+  height: 220px;
+
+  top: -100px;
+  right: -80px;
+
+  background: rgba(168, 85, 247, 0.12);
+  filter: blur(70px);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+/* Summary Heading */
+#ai-summary h2,
+.ai-summary h2 {
+  color: #4f46e5;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Summary Text */
+#ai-summary p,
+.ai-summary p {
+  color: #475569;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* AI Badge */
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 6px 12px;
+
+  background: linear-gradient(135deg,
+      #ede9fe,
+      #e0e7ff);
+
+  color: #6d28d9;
+
+  border: 1px solid #ddd6fe;
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* Summary Recommendation */
+.ai-recommendation {
+  background: rgba(255, 255, 255, 0.8);
+
+  border: 1px solid #e0e7ff;
+  border-radius: 14px;
+
+  padding: 14px 16px;
+
+  color: #334155;
+  font-weight: 500;
+}
+
+/* Summary Highlight */
+.ai-summary strong,
+#ai-summary strong {
+  color: #6d28d9;
+  font-weight: 700;
+}
+
+/* Mobile */
+@media screen and (max-width: 640px) {
+
+  #ai-summary,
+  .ai-summary {
+    border-radius: 18px;
+    padding: 18px;
+  }
+
+  #ai-summary p,
+  .ai-summary p {
+    font-size: 14px;
+  }
+}
+/* =========================================
+   TETRABRAINS AI - NAVIGATION UPGRADE
+========================================= */
+
+nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid #e8eaf6;
+
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+/* Logo / Brand */
+nav span {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Navigation Links */
+nav a {
+  position: relative;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* Underline Animation */
+nav a::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+
+  width: 0;
+  height: 2px;
+
+  background: linear-gradient(90deg,
+      #6366f1,
+      #a855f7);
+
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* =========================================
+   FOOTER UPGRADE
+========================================= */
+
+footer {
+  background: linear-gradient(135deg,
+      #ffffff,
+      #f5f3ff);
+
+  border-top: 1px solid #e8eaf6;
+}
+
+/* Footer Text */
+footer p {
+  color: #64748b;
+}
+
+/* Footer Links */
+footer a {
+  color: #64748b;
+  text-decoration: none;
+  font-weight: 500;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+footer a:hover {
+  color: #6366f1;
+}
+
+/* Footer Brand */
+footer strong,
+footer b {
+  color: #4f46e5;
+}
+
+/* =========================================
+   PAGE POLISH
+========================================= */
+
+/* Selection Color */
+::selection {
+  background: #ddd6fe;
+  color: #4c1d95;
+}
+
+/* Focus Effect */
+input:focus {
+  border-color: #a5b4fc;
+}
+
+/* Smooth Section Appearance */
+main section {
+  animation: sectionAppear 0.5s ease both;
+}
+
+@keyframes sectionAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* =========================================
+   HOW TETRABRAINS AI WORKS
+========================================= */
+
+.how-it-works-section {
+  padding: 80px 24px;
+  background: linear-gradient(180deg,
+      #f8fafc,
+      #f5f3ff);
+}
+
+.how-container {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.how-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.how-badge {
+  display: inline-block;
+  padding: 7px 15px;
+
+  background: #ede9fe;
+  color: #6d28d9;
+
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.how-heading h2 {
+  margin-top: 18px;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #0f172a;
+}
+
+.how-heading h2 span {
+  background: linear-gradient(135deg,
+      #6366f1,
+      #a855f7);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.how-heading p {
+  max-width: 550px;
+  margin: 15px auto 0;
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* Cards Layout */
+
+.how-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* Individual Card */
+
+.how-card {
+  background: white;
+  padding: 32px 25px;
+
+  border: 1px solid #e8eaf6;
+  border-radius: 22px;
+
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.04);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.how-card:hover {
+  transform: translateY(-8px);
+  border-color: #c7d2fe;
+
+  box-shadow:
+    0 18px 40px rgba(99, 102, 241, 0.12);
+}
+
+/* Icons */
+
+.how-icon {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+  font-size: 23px;
+  margin-bottom: 25px;
+}
+
+.search-icon {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.compare-icon {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+.choose-icon {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+/* Card Text */
+
+.how-number {
+  color: #8b5cf6;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.how-card h3 {
+  margin: 12px 0;
+  color: #0f172a;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.how-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Responsive */
+
+@media screen and (max-width: 768px) {
+  .how-it-works-section {
+    padding: 55px 18px;
+  }
+
+  .how-cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .how-card {
+    padding: 25px;
+  }
+
+  .how-heading {
+    margin-bottom: 35px;
+  }
+}
+/* =========================================
+   TETRABRAINS AI
+   PREMIUM PRODUCT COMPARISON
+========================================= */
+
+#comparison {
+  padding: 45px 24px;
+  margin: 40px auto;
+  max-width: 1250px;
+}
+
+#comparison h2 {
+  text-align: center;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--text-color, #172033);
+}
+
+#comparison>p {
+  text-align: center;
+  color: var(--muted-color, #64748b);
+  margin-bottom: 30px;
+}
+
+/* Comparison table wrapper */
+#comparison .table-container,
+#comparison .comparison-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+/* Table */
+#comparison table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+/* Table heading */
+#comparison thead {
+  background: linear-gradient(135deg, #172554, #312e81);
+  color: #ffffff;
+}
+
+#comparison th {
+  padding: 20px 18px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* Table body */
+#comparison td {
+  padding: 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  color: #334155;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+#comparison tbody tr {
+  transition: background 0.25s ease;
+}
+
+#comparison tbody tr:hover {
+  background: rgba(99, 102, 241, 0.06);
+}
+
+#comparison tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Price emphasis */
+#comparison td strong,
+#comparison td .price {
+  color: #2563eb;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* Store links */
+#comparison td a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#comparison td a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+}
+
+/* Product cards */
+#product-catalog .product-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#product-catalog .product-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 22px 50px rgba(79, 70, 229, 0.15);
+}
+
+#product-catalog .product-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+  padding: 20px;
+  background: linear-gradient(180deg, #f8fafc, #ffffff);
+}
+
+#product-catalog .product-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #172033;
+  margin: 16px 18px 8px;
+}
+
+#product-catalog .product-card p {
+  margin: 8px 18px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+#product-catalog .product-card button {
+  margin: 15px 18px 20px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#product-catalog .product-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  #comparison {
+    padding: 30px 12px;
+  }
+
+  #comparison th,
+  #comparison td {
+    padding: 14px 12px;
+  }
+
+  #product-catalog .product-card img {
+    height: 170px;
+  }
+}
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  #comparison tbody tr,
+  #comparison td a,
+  #product-catalog .product-card,
+  #product-catalog .product-card button {
+    transition: none;
+  }
+}
+/* =========================================
+   BEST DEAL BADGE
+========================================= */
+
+.best-deal-row {
+  background: linear-gradient(90deg,
+      rgba(16, 185, 129, 0.10),
+      rgba(236, 253, 245, 0.55)) !important;
+}
+
+.best-deal-row td {
+  border-bottom-color: rgba(16, 185, 129, 0.2);
+}
+
+.best-deal-badge {
+  display: inline-block;
+  margin: 6px 0 0 8px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.deal-price-cell {
+  min-width: 150px;
+}
+
+.deal-price {
+  display: block;
+  color: #2563eb;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.price-difference {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.deal-link {
+  display: inline-block;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white !important;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.deal-link:hover {
+  transform: translateY(-2px);
+}
+
+#savings-display {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.savings-label {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+#savings-display strong {
+  color: #059669;
+  font-size: 20px;
+  font-weight: 800;
+}
