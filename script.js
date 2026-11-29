@@ -11,22 +11,27 @@
    1. CONFIGURATION
 ================================================== */
 
-const API_BASE_URL = "http://127.0.0.1:5000/api/products";
+const API_URL =
+    "https://tetrabrains-ai-backend.onrender.com/api/products";
 
-const SEARCH_API_URL = `${API_BASE_URL}/search`;
+const SEARCH_API_URL = `${API_URL}/search`;
 
 
 /* ==================================================
    2. HTML ELEMENTS
 ================================================== */
 
-const productSearch = document.getElementById("product-search");
+const productSearch =
+    document.getElementById("product-search");
 
-const analyzeButton = document.getElementById("analyze-button");
+const analyzeButton =
+    document.getElementById("analyze-button");
 
-const productTitle = document.getElementById("product-title");
+const productTitle =
+    document.getElementById("product-title");
 
-const comparisonResults = document.getElementById("comparison-results");
+const comparisonResults =
+    document.getElementById("comparison-results");
 
 const productImage = document.querySelector(
     ".bg-white.p-6.rounded-2xl img"
@@ -37,16 +42,12 @@ const productImage = document.querySelector(
    3. GLOBAL VARIABLES
 ================================================== */
 
-// Currently selected product
 let currentProduct = null;
 
-// All products from MongoDB
 let allProducts = [];
 
-// Store filter
 let selectedStore = "all";
 
-// Sorting option
 let selectedSort = "price-low";
 
 
@@ -60,7 +61,7 @@ async function loadAllProducts() {
 
         console.log("Loading products from MongoDB...");
 
-        const response = await fetch(API_BASE_URL);
+        const response = await fetch(API_URL);
 
         const data = await response.json();
 
@@ -94,7 +95,7 @@ async function loadAllProducts() {
             catalog.innerHTML = `
                 <p class="text-red-500">
                     Unable to load products.
-                    Please check whether the backend is running.
+                    Please check your backend connection.
                 </p>
             `;
 
@@ -121,7 +122,6 @@ function displayProductCatalog(products) {
 
     }
 
-    // Create catalog section if it does not exist
     let catalog = document.getElementById(
         "product-catalog"
     );
@@ -134,7 +134,6 @@ function displayProductCatalog(products) {
 
         catalog.className = "mb-8";
 
-        // Add catalog at the beginning of main
         main.insertBefore(
             catalog,
             main.firstElementChild
@@ -142,7 +141,6 @@ function displayProductCatalog(products) {
 
     }
 
-    // Display product cards
     catalog.innerHTML = `
 
         <h2 class="text-2xl font-bold mb-4">
@@ -159,7 +157,7 @@ function displayProductCatalog(products) {
                         Number.isFinite(price) && price > 0
                     );
 
-                const lowestPrice = prices.length > 0
+                const lowestPrice = prices.length
                     ? Math.min(...prices)
                     : 0;
 
@@ -199,9 +197,7 @@ function displayProductCatalog(products) {
                             data-product-id="${escapeHTML(product.id)}"
                             class="compare-product-btn bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700"
                         >
-
                             Compare Prices
-
                         </button>
 
                     </div>
@@ -215,9 +211,7 @@ function displayProductCatalog(products) {
     `;
 
 
-    /* --------------------------------
-       PRODUCT CARD BUTTON EVENTS
-    -------------------------------- */
+    /* PRODUCT CARD BUTTON EVENTS */
 
     catalog.onclick = function(event) {
 
@@ -225,11 +219,7 @@ function displayProductCatalog(products) {
             ".compare-product-btn"
         );
 
-        if (!button) {
-
-            return;
-
-        }
+        if (!button) return;
 
         const productId = button.dataset.productId;
 
@@ -238,18 +228,12 @@ function displayProductCatalog(products) {
                 String(product.id) === String(productId)
         );
 
-        if (!selectedProduct) {
+        if (!selectedProduct) return;
 
-            return;
-
-        }
-
-        // Reset filters
         selectedStore = "all";
 
         selectedSort = "price-low";
 
-        // Update filter controls
         const storeFilter = document.getElementById(
             "store-filter"
         );
@@ -259,27 +243,19 @@ function displayProductCatalog(products) {
         );
 
         if (storeFilter) {
-
             storeFilter.value = "all";
-
         }
 
         if (sortFilter) {
-
             sortFilter.value = "price-low";
-
         }
 
-        // Display selected product
         displayProduct(selectedProduct);
 
-        // Display price comparison
         displayPriceComparison(selectedProduct);
 
-        // Update summary
         updateAISummary(selectedProduct);
 
-        // Scroll to comparison table
         if (comparisonResults) {
 
             comparisonResults.scrollIntoView({
@@ -300,9 +276,10 @@ function displayProductCatalog(products) {
 
 async function analyzeProduct() {
 
+    if (!productSearch) return;
+
     const searchQuery = productSearch.value.trim();
 
-    // Check empty search
     if (searchQuery === "") {
 
         alert("Please enter a product name!");
@@ -311,7 +288,6 @@ async function analyzeProduct() {
 
     }
 
-    // Button loading state
     if (analyzeButton) {
 
         analyzeButton.textContent = "Searching...";
@@ -322,15 +298,12 @@ async function analyzeProduct() {
 
     try {
 
-        // Send request to backend
         const response = await fetch(
             `${SEARCH_API_URL}?q=${encodeURIComponent(searchQuery)}`
         );
 
-        // Convert response into JSON
         const data = await response.json();
 
-        // Check response
         if (!response.ok) {
 
             throw new Error(
@@ -339,7 +312,6 @@ async function analyzeProduct() {
 
         }
 
-        // Check whether product exists
         if (!data.products || data.products.length === 0) {
 
             currentProduct = null;
@@ -350,15 +322,12 @@ async function analyzeProduct() {
 
         }
 
-        // Get first matching product
         const product = data.products[0];
 
-        // Reset filters for new search
         selectedStore = "all";
 
         selectedSort = "price-low";
 
-        // Update filter controls
         const storeFilter = document.getElementById(
             "store-filter"
         );
@@ -368,24 +337,17 @@ async function analyzeProduct() {
         );
 
         if (storeFilter) {
-
             storeFilter.value = "all";
-
         }
 
         if (sortFilter) {
-
             sortFilter.value = "price-low";
-
         }
 
-        // Display product
         displayProduct(product);
 
-        // Display price comparison
         displayPriceComparison(product);
 
-        // Update summary
         updateAISummary(product);
 
     } catch (error) {
@@ -393,12 +355,11 @@ async function analyzeProduct() {
         console.error("Product Search Error:", error);
 
         alert(
-            "Unable to connect to the backend. Please check whether your server is running."
+            "Unable to connect to the backend. Please try again."
         );
 
     } finally {
 
-        // Restore button
         if (analyzeButton) {
 
             analyzeButton.textContent = "Analyze";
@@ -418,14 +379,12 @@ async function analyzeProduct() {
 
 function displayProduct(product) {
 
-    // Update product title
     if (productTitle) {
 
         productTitle.textContent = product.name;
 
     }
 
-    // Update product image
     if (productImage && product.image) {
 
         productImage.src = product.image;
@@ -434,7 +393,6 @@ function displayProduct(product) {
 
     }
 
-    // Update product description
     const productDescription = productImage
         ?.parentElement
         ?.querySelector("p");
@@ -465,10 +423,8 @@ function displayPriceComparison(product) {
 
     }
 
-    // Create filter controls
     createFilterControls();
 
-    // Display filtered and sorted offers
     renderFilteredProducts();
 
 }
@@ -480,13 +436,10 @@ function displayPriceComparison(product) {
 
 function createFilterControls() {
 
-    // Avoid creating controls repeatedly
     if (
         document.getElementById("product-filter-controls")
     ) {
-
         return;
-
     }
 
     const table = comparisonResults.closest("table");
@@ -499,7 +452,6 @@ function createFilterControls() {
 
     }
 
-    // Create controls container
     const controls = document.createElement("div");
 
     controls.id = "product-filter-controls";
@@ -507,7 +459,6 @@ function createFilterControls() {
     controls.className =
         "flex flex-wrap gap-4 items-center justify-between mb-4 p-4 bg-white rounded-xl shadow-sm";
 
-    // Filter and sort HTML
     controls.innerHTML = `
 
         <div>
@@ -521,22 +472,15 @@ function createFilterControls() {
                 class="border rounded-lg px-3 py-2 ml-2"
             >
 
-                <option value="all">
-                    All Stores
-                </option>
+                <option value="all">All Stores</option>
 
-                <option value="amazon">
-                    Amazon
-                </option>
+                <option value="amazon">Amazon</option>
 
-                <option value="flipkart">
-                    Flipkart
-                </option>
+                <option value="flipkart">Flipkart</option>
 
             </select>
 
         </div>
-
 
         <div>
 
@@ -549,73 +493,52 @@ function createFilterControls() {
                 class="border rounded-lg px-3 py-2 ml-2"
             >
 
-                <option value="price-low">
-                    Lowest Price
-                </option>
+                <option value="price-low">Lowest Price</option>
 
-                <option value="price-high">
-                    Highest Price
-                </option>
+                <option value="price-high">Highest Price</option>
 
-                <option value="rating-high">
-                    Highest Rating
-                </option>
+                <option value="rating-high">Highest Rating</option>
 
             </select>
 
         </div>
 
-
-        <div
-            id="savings-display"
-            class="text-green-600 font-bold"
-        >
-
+        <div id="savings-display"
+             class="text-green-600 font-bold">
         </div>
 
     `;
 
-    // Insert controls above comparison table
     table.parentElement.insertBefore(
         controls,
         table
     );
 
 
-    /* Store filter event */
-
     const storeFilter = document.getElementById(
         "store-filter"
     );
 
-    storeFilter.addEventListener(
-        "change",
-        function(event) {
+    storeFilter.addEventListener("change", function(event) {
 
-            selectedStore = event.target.value;
+        selectedStore = event.target.value;
 
-            renderFilteredProducts();
+        renderFilteredProducts();
 
-        }
-    );
+    });
 
-
-    /* Sorting event */
 
     const sortFilter = document.getElementById(
         "sort-filter"
     );
 
-    sortFilter.addEventListener(
-        "change",
-        function(event) {
+    sortFilter.addEventListener("change", function(event) {
 
-            selectedSort = event.target.value;
+        selectedSort = event.target.value;
 
-            renderFilteredProducts();
+        renderFilteredProducts();
 
-        }
-    );
+    });
 
 }
 
@@ -628,22 +551,17 @@ function renderFilteredProducts() {
 
     if (
         !currentProduct ||
-        !currentProduct.stores
+        !Array.isArray(currentProduct.stores)
     ) {
-
         return;
-
     }
 
-    // Copy store data
     let filteredStores = [
         ...currentProduct.stores
     ];
 
 
-    /* --------------------------------
-       FILTER BY STORE
-    -------------------------------- */
+    /* FILTER BY STORE */
 
     if (selectedStore !== "all") {
 
@@ -657,9 +575,7 @@ function renderFilteredProducts() {
     }
 
 
-    /* --------------------------------
-       SORT OFFERS
-    -------------------------------- */
+    /* SORT OFFERS */
 
     if (selectedSort === "price-low") {
 
@@ -690,9 +606,7 @@ function renderFilteredProducts() {
     }
 
 
-    /* --------------------------------
-       NO OFFERS FOUND
-    -------------------------------- */
+    /* NO OFFERS FOUND */
 
     if (filteredStores.length === 0) {
 
@@ -700,10 +614,7 @@ function renderFilteredProducts() {
 
             <tr>
 
-                <td
-                    colspan="5"
-                    class="text-center py-4"
-                >
+                <td colspan="5" class="text-center py-4">
 
                     No offers found for this store.
 
@@ -718,9 +629,7 @@ function renderFilteredProducts() {
     }
 
 
-    /* --------------------------------
-       FIND CHEAPEST PRICE
-    -------------------------------- */
+    /* FIND CHEAPEST PRICE */
 
     const allPrices =
         currentProduct.stores
@@ -738,9 +647,7 @@ function renderFilteredProducts() {
         : 0;
 
 
-    /* --------------------------------
-       DISPLAY TABLE ROWS
-    -------------------------------- */
+    /* DISPLAY TABLE ROWS */
 
     comparisonResults.innerHTML =
         filteredStores.map(store => {
@@ -798,7 +705,6 @@ function renderFilteredProducts() {
 
                     </td>
 
-
                     <td class="px-4 py-3 deal-price-cell">
 
                         <span class="deal-price">
@@ -814,7 +720,6 @@ function renderFilteredProducts() {
 
                     </td>
 
-
                     <td class="px-4 py-3">
 
                         ${escapeHTML(
@@ -822,7 +727,6 @@ function renderFilteredProducts() {
                         )}
 
                     </td>
-
 
                     <td class="px-4 py-3">
 
@@ -832,7 +736,6 @@ function renderFilteredProducts() {
 
                     </td>
 
-
                     <td class="px-4 py-3">
 
                         <a
@@ -841,9 +744,7 @@ function renderFilteredProducts() {
                             rel="noopener noreferrer"
                             class="deal-link"
                         >
-
                             View Deal
-
                         </a>
 
                     </td>
@@ -855,9 +756,7 @@ function renderFilteredProducts() {
         }).join("");
 
 
-    /* --------------------------------
-       CALCULATE SAVINGS
-    -------------------------------- */
+    /* CALCULATE SAVINGS */
 
     const savings =
         highestPrice - cheapestPrice;
@@ -895,12 +794,9 @@ function updateAISummary(product) {
         !product.stores ||
         product.stores.length === 0
     ) {
-
         return;
-
     }
 
-    // Get valid prices
     const prices =
         product.stores
             .map(store => Number(store.price))
@@ -909,23 +805,15 @@ function updateAISummary(product) {
             );
 
     if (prices.length === 0) {
-
         return;
-
     }
 
-    // Calculate minimum and maximum
-    const lowestPrice =
-        Math.min(...prices);
+    const lowestPrice = Math.min(...prices);
 
-    const highestPrice =
-        Math.max(...prices);
+    const highestPrice = Math.max(...prices);
 
-    // Calculate savings
-    const savings =
-        highestPrice - lowestPrice;
+    const savings = highestPrice - lowestPrice;
 
-    // Find cheapest store
     const cheapestStore =
         product.stores.find(
             store =>
@@ -933,11 +821,11 @@ function updateAISummary(product) {
         );
 
 
-    /* Update summary paragraph */
+    /* UPDATE SUMMARY PARAGRAPH */
 
     const summaryParagraph =
         document.querySelector(
-            "main section:first-child p"
+            "#ai-summary p"
         );
 
     if (summaryParagraph && cheapestStore) {
@@ -957,11 +845,11 @@ function updateAISummary(product) {
     }
 
 
-    /* Update summary list */
+    /* UPDATE SUMMARY LIST */
 
     const verdictList =
         document.querySelector(
-            "main section:first-child ul"
+            "#ai-summary ul"
         );
 
     if (verdictList && cheapestStore) {
@@ -978,7 +866,6 @@ function updateAISummary(product) {
 
             </li>
 
-
             <li>
 
                 <strong>Maximum Difference:</strong>
@@ -986,7 +873,6 @@ function updateAISummary(product) {
                 ₹${savings.toLocaleString("en-IN")}
 
             </li>
-
 
             <li>
 
@@ -1009,7 +895,6 @@ function updateAISummary(product) {
 
 function showNoProductFound() {
 
-    // Update product title
     if (productTitle) {
 
         productTitle.textContent =
@@ -1017,17 +902,13 @@ function showNoProductFound() {
 
     }
 
-    // Update comparison table
     if (comparisonResults) {
 
         comparisonResults.innerHTML = `
 
             <tr>
 
-                <td
-                    colspan="5"
-                    class="text-center py-4"
-                >
+                <td colspan="5" class="text-center py-4">
 
                     No matching product found.
                     Try another product name.
@@ -1040,10 +921,9 @@ function showNoProductFound() {
 
     }
 
-    // Update summary
     const summaryParagraph =
         document.querySelector(
-            "main section:first-child p"
+            "#ai-summary p"
         );
 
     if (summaryParagraph) {
@@ -1150,11 +1030,8 @@ function escapeHTML(value) {
 if (analyzeButton) {
 
     analyzeButton.addEventListener(
-
         "click",
-
         analyzeProduct
-
     );
 
 }
@@ -1167,9 +1044,7 @@ if (analyzeButton) {
 if (productSearch) {
 
     productSearch.addEventListener(
-
         "keydown",
-
         function(event) {
 
             if (event.key === "Enter") {
@@ -1179,7 +1054,6 @@ if (productSearch) {
             }
 
         }
-
     );
 
 }
@@ -1189,12 +1063,11 @@ if (productSearch) {
    17. INITIALIZATION
 ================================================== */
 
-// Load all products automatically
 loadAllProducts();
 
 console.log("TetraBrains AI frontend loaded.");
 
-console.log("Backend API:", API_BASE_URL);
+console.log("Backend API:", API_URL);
 
 console.log("Product catalog enabled.");
 
